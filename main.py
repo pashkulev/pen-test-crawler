@@ -1,16 +1,17 @@
-from crawler import *
-from print_utils import print_info_line
-from file_manager import export_report, export_emails
+from tools import crawler, crawl_parser
 
 def main():
-    print_info_line("Start Crawling " + BASE_URL)
-    endpoints = ["/"]
-    crawl(endpoints)
+    print("Choose Activity Number:\n\tCrawling (1)\n\tParsing (2)\n\tBoth (3)")
+    command = int(input("Your Choice: "))
 
-    success_endpoints, error_endpoints = filter_endpoints()
-    export_report(success_endpoints, error_endpoints)
-    export_emails(emails)
+    match command:
+        case 1:
+            crawler.start_crawling()
+        case 2:
+            crawl_parser.parse_endpoints()
+        case 3:
+            crawler.start_crawling()
+            crawl_parser.parse_endpoints()
 
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
     main()
