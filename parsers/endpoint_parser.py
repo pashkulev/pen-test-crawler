@@ -1,6 +1,7 @@
 from config.constants import ENDPOINT_SEPARATOR
 from services import file_service
 from config.config import DOMAIN
+from config.constants import ENDPOINTS_FILE
 from services import regex_extractor
 from utils.endpoint_utils import has_forbidden_endpoint_prefixes
 
@@ -8,8 +9,7 @@ PARAMS = "params"
 OK_STATUS = "Status Code: 200"
 RESPONSE_STATUS_KEY = "response_status"
 
-url_dict = {}
-status_dict = {}
+paths_dictionary = {}
 
 def _contains_forbidden_prefix(path_tokens):
     if len(path_tokens) > 0:
@@ -32,14 +32,17 @@ def _process_path_tokens(path_tokens, domain, status_line):
     if _contains_forbidden_prefix(path_tokens):
         return
 
+    if domain not in paths_dictionary:
+        paths_dictionary[domain] = {}
+
     if _received_domain(path_tokens):
-        if domain not in url_dict:
-            url_dict[domain] = {"/": {RESPONSE_STATUS_KEY: status_line}}
+        if "/" not in paths_dictionary[domain]:
+            paths_dictionary[domain]["/"] = {RESPONSE_STATUS_KEY: status_line}
 
         return
 
     last_token = path_tokens[len(path_tokens) - 1]
-    current_node = url_dict[domain]
+    current_node = paths_dictionary[domain]
 
     for path in path_tokens:
         params = []
@@ -63,7 +66,7 @@ def _process_path_tokens(path_tokens, domain, status_line):
         current_node = current_node[path]
 
 def parse_endpoints():
-    endpoints_report = file_service.import_file_as_list("report.txt")
+    endpoints_report = file_service.import_file_as_list(ENDPOINTS_FILE)
     print(f"Received a list of {len(endpoints_report)} lines to parse from report")
 
     index = 1
@@ -71,10 +74,6 @@ def parse_endpoints():
     while index < len(endpoints_report):
         url = endpoints_report[index].split()[1]
         status_text = endpoints_report[index + 1]
-
-        print(url)
-        print(status_text)
-
         url_tokens = url.split("/")
         path_tokens = url_tokens[3:]
         subdomain = regex_extractor.extract_subdomain(url)
@@ -86,4 +85,4 @@ def parse_endpoints():
 
         index += 3
 
-    file_service.export_endpoints_report(url_dict)
+    file_service.export_endpoints_report(paths_dictionary)

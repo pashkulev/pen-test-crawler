@@ -1,5 +1,10 @@
 # DOMAIN = "www.megacorpone.com"
 DOMAIN = "justacro.com"
-BASE_URL = "https://" + DOMAIN
 FORBIDDEN_ENDPOINT_PREFIXES = ["mailto:", "//", "javascript:", "tel:"]
-CRAWL_PARAMETERS = True
+FILE_EXTENSIONS = [".jpg", ".jpeg", ".gif", ".png", ".pdf", ".doc", ".docx", ".zip", ".rar", ".xls"]
+EXCLUDE_LIST = ["calendar", "market/", "tricks/", "video/", "forum/", "startplaces", "news", "node"]
+
+# flags
+CRAWL_PARAMETERS_FLAG = False
+CRAWL_FILES_FLAG = False
+REQUEST_COUNTER_THRESHOLD = 100

@@ -1,4 +1,4 @@
-from config.config import FORBIDDEN_ENDPOINT_PREFIXES
+from config.config import FORBIDDEN_ENDPOINT_PREFIXES, EXCLUDE_LIST
 
 def filter_endpoints(processed_endpoints):
     success_dict = {}
@@ -12,10 +12,16 @@ def filter_endpoints(processed_endpoints):
 
     return success_dict, error_dict
 
-
 def has_forbidden_endpoint_prefixes(href):
     for prefix in FORBIDDEN_ENDPOINT_PREFIXES:
         if href.startswith(prefix):
+            return True
+
+    return False
+
+def is_part_of_exclude_list(endpoint):
+    for excluded_item in EXCLUDE_LIST:
+        if endpoint.find(excluded_item) != -1:
             return True
 
     return False
