@@ -1,5 +1,5 @@
 from config.config import DOMAIN
-from config.constants import INFO_LABEL
+from constants.constants import INFO_LABEL
 from services import file_service
 from services import requester
 from utils.print_utils import print_info_line

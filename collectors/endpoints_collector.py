@@ -3,7 +3,7 @@ from utils.print_utils import print_info_line
 from utils.endpoint_utils import has_forbidden_endpoint_prefixes, filter_endpoints
 from collectors.external_links_collector import is_external_link, process_external_link
 from collectors.file_collector import is_file, process_file_endpoint
-from config.constants import *
+from constants.constants import *
 
 processed_endpoints = {}
 

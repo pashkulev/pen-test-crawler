@@ -1,6 +1,6 @@
 from parsers import html_parser
 from services import file_service
-from config.constants import *
+from constants.constants import *
 
 URL_COUNT_THRESHOLD = 10
 

@@ -1,14 +1,14 @@
 from collectors import endpoints_collector
 from collectors import email_collector
-from collectors import external_links_collector
-from collectors import wordlist_collector
 from collectors import js_collector
 from collectors import file_collector
 from collectors import forms_collector
+from collectors import external_links_collector
 from services import requester
 from services import file_service
 from parsers import html_parser
-from config.constants import *
+from parsers import endpoint_parser
+from constants.constants import *
 from config.config import *
 from utils.print_utils import print_info_line, print_crawler_summary
 from utils.endpoint_utils import is_part_of_exclude_list
@@ -16,15 +16,16 @@ from utils import timer
 
 request_counter = 0
 
-def export_results():
+def _export_results():
     target_path = file_service.create_target_folder()
     endpoints_collector.export_endpoints(target_path)
-    # external_links_collector.export_external_links(target_path)
+    external_links_collector.export_external_links(target_path)
     email_collector.export_emails(target_path)
     # wordlist_collector.export_wordlist()
     js_collector.export_scripts(target_path)
     file_collector.export_file_endpoints(target_path)
     forms_collector.export_forms(target_path)
+    endpoint_parser.export_parsed_endpoints(target_path)
 
 def _handle_exception(exception, current_endpoint):
     global request_counter
@@ -82,17 +83,17 @@ def _crawl_internally(endpoints):
 
     return endpoints[1:]
 
-def crawl_recursively(endpoints):
+def _crawl_recursively(endpoints):
     print(f"Received {len(endpoints)} endpoints in crawl_recursively() function...")
 
     if len(endpoints) == 0:
-        export_results()
+        _export_results()
         return
 
     endpoints = _crawl_internally(endpoints)
-    crawl_recursively(endpoints)
+    _crawl_recursively(endpoints)
 
-def crawl(endpoints):
+def _crawl(endpoints):
     while len(endpoints) > 0:
         print(f"Received {len(endpoints)} endpoints in the current while loop iteration...")
         endpoints = _crawl_internally(endpoints)
@@ -103,6 +104,8 @@ def start_crawling():
 
     timer.start_timer()
     # crawler.crawl_recursively(endpoints)
-    crawl(endpoints)
+    _crawl(endpoints)
     start, end = timer.stop_timer()
     print_crawler_summary(start, end, request_counter)
+
+    _export_results()

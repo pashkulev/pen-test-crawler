@@ -1,4 +1,4 @@
-from config.constants import LINE_SEPARATOR, INFO_LABEL
+from constants.constants import LINE_SEPARATOR, INFO_LABEL
 
 def print_info_line(text, label):
     print(LINE_SEPARATOR)

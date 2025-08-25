@@ -1,7 +1,7 @@
-from config.constants import ENDPOINT_SEPARATOR
+from constants.constants import ENDPOINT_SEPARATOR
 from services import file_service
 from config.config import DOMAIN
-from config.constants import ENDPOINTS_FILE
+from constants.constants import ENDPOINTS_FILE
 from services import regex_extractor
 from utils.endpoint_utils import has_forbidden_endpoint_prefixes
 
@@ -65,8 +65,8 @@ def _process_path_tokens(path_tokens, domain, status_line):
 
         current_node = current_node[path]
 
-def parse_endpoints():
-    endpoints_report = file_service.import_file_as_list(ENDPOINTS_FILE)
+def export_parsed_endpoints(path):
+    endpoints_report = file_service.import_file_as_list(path, ENDPOINTS_FILE)
     print(f"Received a list of {len(endpoints_report)} lines to parse from report")
 
     index = 1
@@ -85,4 +85,4 @@ def parse_endpoints():
 
         index += 3
 
-    file_service.export_endpoints_report(paths_dictionary)
+    file_service.export_endpoints_report(paths_dictionary, path)

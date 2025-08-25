@@ -1,4 +1,4 @@
-from config.constants import *
+from constants.constants import *
 from config.config import DOMAIN, CRAWL_PARAMETERS_FLAG
 from pathlib import Path
 from datetime import datetime
@@ -25,8 +25,8 @@ def _create_target_path(base_path, target_path):
 
     return target_path
 
-def import_file_as_list(filename):
-    file_path = f"targets/{DOMAIN}/{filename}"
+def import_file_as_list(path, filename):
+    file_path = path / "endpoints" / filename
     with open(file_path, mode="r") as file:
         return file.read().splitlines()
 
@@ -46,14 +46,15 @@ def create_target_folder():
     return target_dir
 
 def export_endpoints(success_requests, error_requests, path):
-    file_path = path / ENDPOINTS_FILE
+    target_dir = _create_target_path(path, "endpoints")
+    file_path = target_dir / ENDPOINTS_FILE
 
     with file_path.open(mode="w") as report:
         for url in success_requests.keys():
             report.write(LINE_SEPARATOR + "\n")
             report.write(f"URL: {url}\n" )
             report.write(f"Status Code: 200\n")
-            report.write(f"Response Size: {success_requests[url][RESPONSE_SIZE]}\n")
+            # report.write(f"Response Size: {success_requests[url][RESPONSE_SIZE]}\n")
 
         for url in error_requests.keys():
             report.write(LINE_SEPARATOR + "\n")
@@ -96,13 +97,12 @@ def traverse_endpoint_dictionary(endpoint_dictionary, base_url, report_file, pat
             # Recurse into the nested dictionary
             traverse_endpoint_dictionary(value, base_url, report_file, current_path)
 
-def export_endpoints_report(endpoint_dictionary):
-    domain_path = Path(__file__).resolve().parent.parent / TARGETS_FOLDER / DOMAIN
-
+def export_endpoints_report(endpoint_dictionary, path):
+    target_dir = path / "endpoints"
     subdomains = sorted(endpoint_dictionary.keys())
 
     for subdomain in subdomains:
-        dir_path = domain_path / subdomain
+        dir_path = target_dir / subdomain
         dir_path.mkdir(parents=True, exist_ok=True)
 
         file_path = dir_path / ENDPOINTS_REPORT

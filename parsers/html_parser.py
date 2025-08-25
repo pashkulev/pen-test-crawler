@@ -1,5 +1,5 @@
 from bs4 import BeautifulSoup
-from config.constants import *
+from constants.constants import *
 
 SOUP_PARSER = "html.parser"
 
