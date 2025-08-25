@@ -34,11 +34,11 @@ def get_url(href_value, domain=DOMAIN):
 
     return url
 
-def send_request(url):
+def send_get_request(url):
     """
     The function sends a request to the provided URL.
     In case the status code is not 200 OK, an error is thrown which is handled by the calling function.
-    If the request is successful, the function returns as a tuple the URL and the response
+    If the request is successful, the function returns the response
     """
     print(f"Sending request to: {url}")
     response = requests.get(url, timeout=3)
@@ -46,3 +46,12 @@ def send_request(url):
     print(f"Status code: {response.status_code}")
 
     return response
+
+def send_post_request(url, headers, data):
+    try:
+        print(f"Sending request to: {url}")
+        response = requests.post(url, headers=headers, data=data)
+        response.raise_for_status()
+        print(response.status_code)
+    except requests.exceptions.HTTPError as err:
+        print(err)

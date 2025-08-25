@@ -67,3 +67,4 @@ dmypy.json
 
 # Specific project folders
 targets/
+temp/

@@ -40,7 +40,7 @@ def filter_external_links():
     for ext_link in external_links:
 
         try:
-            response = requester.send_request(ext_link)
+            response = requester.send_get_request(ext_link)
             valid_external_links.append(f"{ext_link} -> {response.status_code}")
         except Exception as e:
             invalid_external_links.append(f"{ext_link} -> {e}")

@@ -59,7 +59,7 @@ def _get_crawled_results(endpoints):
         file_collector.process_file_endpoint(url)
         return endpoints
 
-    response = requester.send_request(url)
+    response = requester.send_get_request(url)
     request_counter += 1
 
     hrefs = html_parser.extract_a_hrefs(response.text)
